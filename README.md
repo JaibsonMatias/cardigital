@@ -1,4 +1,5 @@
 # Cardigital — Cartão Digital Profissional
+[![Quality](https://github.com/JaibsonMatias/cardigital/actions/workflows/quality.yml/badge.svg)](https://github.com/JaibsonMatias/cardigital/actions/workflows/quality.yml)
 
 [![Demo online](https://img.shields.io/badge/demo-online-00C7B7?style=flat-square&logo=netlify&logoColor=white)](https://cardigitaljaibson.netlify.app/)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
