@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1220" />
+  <meta name="description" content="Cartão digital profissional de Jaibson Matias, com contato rápido, WhatsApp, LinkedIn, GitHub e site profissional." />
+  <meta name="author" content="Jaibson Bezerra Matias" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cardigitaljaibson.netlify.app/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Jaibson Matias | Cartão Digital" />
+  <meta property="og:description" content="Entre em contato com Jaibson Matias por WhatsApp, LinkedIn, GitHub ou pelo site profissional." />
+  <meta property="og:url" content="https://cardigitaljaibson.netlify.app/" />
+  <meta name="twitter:card" content="summary" />
+  <title>Jaibson Matias | Cartão Digital Profissional</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1:#07111f;
+      --bg-2:#0d1a2b;
+      --glass:rgba(255,255,255,.08);
+      --glass-strong:rgba(255,255,255,.12);
+      --stroke:rgba(255,255,255,.16);
+      --text:#f4f8ff;
+      --muted:#aab9d6;
+      --accent:#57b8ff;
+      --accent-2:#8b5cf6;
+      --ok:#25D366;
+      --linkedin:#0A66C2;
+      --github:#171717;
+      --shadow:0 25px 80px rgba(0,0,0,.45);
+      --radius:30px;
+      color-scheme:dark;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:'Inter', Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 20%, rgba(87,184,255,.18), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(139,92,246,.18), transparent 26%),
+        radial-gradient(circle at 50% 80%, rgba(37,211,102,.10), transparent 25%),
+        linear-gradient(135deg,var(--bg-1),var(--bg-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      overflow-x:hidden;
+    }
+
+    .aurora,
+    .aurora::before,
+    .aurora::after{
+      position:fixed;
+      inset:auto;
+      content:"";
+      z-index:0;
+      border-radius:50%;
+      filter:blur(70px);
+      pointer-events:none;
+      animation:floatBlob 14s ease-in-out infinite;
+    }
+
+    .aurora{
+      width:220px;height:220px;
+      left:-60px; top:80px;
+      background:rgba(87,184,255,.16);
+    }
+    .aurora::before{
+      width:260px;height:260px;
+      right:-40vw; top:38vh;
+      background:rgba(139,92,246,.15);
+      animation-duration:18s;
+    }
+    .aurora::after{
+      width:180px;height:180px;
+      left:55vw; top:-40px;
+      background:rgba(37,211,102,.10);
+      animation-duration:16s;
+    }
+
+    .grid{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size:34px 34px;
+      mask-image:radial-gradient(circle at center, black 45%, transparent 85%);
+      pointer-events:none;
+    }
+
+    .wrap{
+      width:min(100%, 430px);
+      position:relative;
+      z-index:1;
+    }
+
+    .card{
+      position:relative;
+      overflow:hidden;
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.05));
+      border:1px solid var(--stroke);
+      backdrop-filter:blur(26px);
+      -webkit-backdrop-filter:blur(26px);
+      box-shadow:var(--shadow);
+      padding:28px;
+      transform-style:preserve-3d;
+      animation:riseIn .9s cubic-bezier(.2,.8,.2,1);
+      transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-6px) rotateX(3deg) rotateY(-3deg);
+      box-shadow:0 35px 100px rgba(0,0,0,.52);
+      border-color:rgba(255,255,255,.24);
+    }
+
+    .shine{
+      position:absolute;
+      inset:-40%;
+      background:linear-gradient(120deg, transparent 35%, rgba(255,255,255,.18) 48%, transparent 62%);
+      transform:translateX(-120%) rotate(12deg);
+      animation:shine 7s linear infinite;
+      pointer-events:none;
+    }
+
+    .status{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      color:#dff3ff;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      margin-bottom:18px;
+      letter-spacing:.02em;
+    }
+
+    .status::before{
+      content:"";
+      width:9px;height:9px;border-radius:50%;
+      background:#57ff9f;
+      box-shadow:0 0 0 0 rgba(87,255,159,.7);
+      animation:pulse 1.8s infinite;
+    }
+
+    .hero{
+      text-align:center;
+    }
+
+    .photo-wrap{
+      width:144px;height:144px;
+      margin:2px auto 14px;
+      border-radius:50%;
+      padding:4px;
+      background:conic-gradient(from 180deg, #57b8ff, #8b5cf6, #57b8ff);
+      box-shadow:0 12px 35px rgba(87,184,255,.28);
+      animation:rotateBorder 8s linear infinite;
+    }
+
+    .photo{
+      width:100%;height:100%;
+      display:block;
+      object-fit:cover;
+      border-radius:50%;
+      border:3px solid rgba(9,18,30,.85);
+      background:#0e1725;
+    }
+
+    h1{
+      margin:10px 0 8px;
+      font-size:30px;
+      line-height:1.04;
+      letter-spacing:-.03em;
+    }
+
+    .role{
+      margin:0 auto 18px;
+      max-width:300px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.55;
+    }
+
+    .chips{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:0 0 20px;
+    }
+
+    .chip{
+      padding:8px 11px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      color:#d6e8ff;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    .actions{
+      display:grid;
+      gap:12px;
+      margin-top:8px;
+    }
+
+    .btn{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 16px;
+      text-decoration:none;
+      color:white;
+      font-weight:800;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      transition:transform .22s ease, filter .22s ease, box-shadow .22s ease;
+      box-shadow:0 10px 24px rgba(0,0,0,.18);
+      letter-spacing:.01em;
+    }
+
+    .btn::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(120deg, transparent 20%, rgba(255,255,255,.15), transparent 80%);
+      transform:translateX(-110%);
+      transition:transform .45s ease;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px) scale(1.015);
+      filter:brightness(1.04);
+    }
+
+    .btn:focus-visible,
+    .ghost:focus-visible{
+      outline:3px solid #ffffff;
+      outline-offset:3px;
+    }
+
+    .btn:hover::after{ transform:translateX(110%); }
+
+    .wa{ background:linear-gradient(135deg, #1faf57, #25D366); }
+    .site{ background:linear-gradient(135deg, #3ea3ff, #57b8ff); }
+    .in{ background:linear-gradient(135deg, #0858a8, #0A66C2); }
+    .gh{ background:linear-gradient(135deg, #0f1115, #2c313b); }
+    .save{ background:linear-gradient(135deg, #7247f2, #8b5cf6); }
+
+    .mini-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    button{
+      font:inherit;
+      cursor:pointer;
+    }
+
+    .ghost{
+      width:100%;
+      border:none;
+      border-radius:16px;
+      padding:13px 14px;
+      font-weight:800;
+      color:#edf5ff;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.10);
+      transition:transform .2s ease, background .2s ease;
+    }
+
+    .ghost:hover{
+      transform:translateY(-2px);
+      background:rgba(255,255,255,.11);
+    }
+
+    .contact-box{
+      margin-top:20px;
+      padding:16px;
+      border-radius:22px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .contact-title{
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:#c7d7f5;
+      margin-bottom:12px;
+    }
+
+    .contact-list{
+      display:grid;
+      gap:10px;
+    }
+
+    .contact-item{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:10px 12px;
+      border-radius:16px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.06);
+    }
+
+    .contact-item span{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .contact-item strong{
+      display:block;
+      font-size:14px;
+      color:#f3f7ff;
+      word-break:break-word;
+    }
+
+    .contact-item a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    .contact-item a:hover,
+    .contact-item a:focus-visible{
+      text-decoration:underline;
+    }
+
+    .qr-wrap{
+      margin-top:20px;
+      text-align:center;
+      padding:18px;
+      border-radius:22px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .qr-box{
+      width:132px;
+      height:132px;
+      margin:0 auto 12px;
+      padding:8px;
+      border-radius:20px;
+      background:white;
+      box-shadow:0 12px 25px rgba(0,0,0,.18);
+    }
+
+    .qr-box img{
+      width:100%;
+      height:100%;
+      display:block;
+      border-radius:12px;
+    }
+
+    .qr-wrap p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.55;
+    }
+
+    .footer-note{
+      margin-top:16px;
+      text-align:center;
+      color:#a9b8d6;
+      font-size:12px;
+      opacity:.9;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%) translateY(16px);
+      background:rgba(8,13,22,.92);
+      color:white;
+      padding:12px 16px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 18px 45px rgba(0,0,0,.35);
+      opacity:0;
+      pointer-events:none;
+      transition:all .3s ease;
+      z-index:5;
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .toast.show{
+      opacity:1;
+      transform:translateX(-50%) translateY(0);
+    }
+
+    .floating-badge{
+      position:absolute;
+      right:18px;
+      top:18px;
+      width:42px;height:42px;
+      display:grid;
+      place-items:center;
+      border-radius:14px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.1);
+      box-shadow:0 10px 24px rgba(0,0,0,.18);
+      backdrop-filter:blur(12px);
+      font-size:18px;
+    }
+
+    @keyframes riseIn{
+      from{opacity:0; transform:translateY(24px) scale(.98)}
+      to{opacity:1; transform:translateY(0) scale(1)}
+    }
+    @keyframes shine{
+      0%{transform:translateX(-120%) rotate(12deg)}
+      100%{transform:translateX(120%) rotate(12deg)}
+    }
+    @keyframes floatBlob{
+      0%,100%{transform:translate3d(0,0,0) scale(1)}
+      50%{transform:translate3d(20px,-18px,0) scale(1.06)}
+    }
+    @keyframes rotateBorder{
+      from{filter:hue-rotate(0deg)}
+      to{filter:hue-rotate(360deg)}
+    }
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(87,255,159,.65)}
+      70%{box-shadow:0 0 0 12px rgba(87,255,159,0)}
+      100%{box-shadow:0 0 0 0 rgba(87,255,159,0)}
+    }
+
+    @media (max-width:460px){
+      body{padding:16px}
+      .card{padding:22px}
+      h1{font-size:27px}
+      .mini-actions{grid-template-columns:1fr}
+      .contact-item{align-items:flex-start; flex-direction:column}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="grid"></div>
+
+  <main class="wrap">
+    <section class="card" id="card">
+      <div class="shine"></div>
+      <div class="floating-badge" aria-hidden="true">✦</div>
+
+      <div class="status">Disponível para conexão</div>
+
+      <div class="hero">
+        <div class="photo-wrap">
+          <img
+            src="perfil.jpg"
+            class="photo"
+            alt="Foto de perfil de Jaibson Matias"
+            width="300"
+            height="300"
+            decoding="async"
+            onerror="this.src='https://via.placeholder.com/300x300/0f172a/ffffff?text=JM';"
+          >
+        </div>
+
+        <h1>Jaibson Matias</h1>
+        <p class="role">
+          Trade Marketing • Liderança • Merchandising • Estratégia comercial com presença digital premium.
+        </p>
+
+        <div class="chips" aria-label="Especialidades">
+          <span class="chip">Trade Marketing</span>
+          <span class="chip">Liderança</span>
+          <span class="chip">Merchandising</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn wa" href="https://wa.me/5511968036455?text=Olá%20Jaibson!%20Vi%20seu%20cartão%20digital%20e%20gostaria%20de%20falar%20com%20você." target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        <a class="btn site" href="https://jaibsonmat.netlify.app/" target="_blank" rel="noopener noreferrer">🌐 Meu Site</a>
+        <a class="btn in" href="https://linkedin.com/in/jaibson-matias" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+        <a class="btn gh" href="https://github.com/JaibsonMatias" target="_blank" rel="noopener noreferrer">🖥️ GitHub</a>
+        <a
+          class="btn save"
+          href="data:text/vcard;charset=utf-8,BEGIN:VCARD%0AVERSION:3.0%0AN:Matias;Jaibson%0AFN:Jaibson Matias%0ATEL;TYPE=CELL:+5511968036455%0AEMAIL:matiasjaibson@gmail.com%0AURL:https://jaibsonmat.netlify.app/%0AEND:VCARD"
+          download="JaibsonMatias.vcf"
+        >📇 Salvar contato</a>
+      </div>
+
+      <div class="mini-actions">
+        <button class="ghost" id="copyBtn" type="button">Copiar contato</button>
+        <button class="ghost" id="shareBtn" type="button">Compartilhar</button>
+      </div>
+
+      <div class="contact-box">
+        <div class="contact-title">Contato rápido</div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div>
+              <span>Telefone</span>
+              <strong><a href="tel:+5511968036455">+55 11 96803-6455</a></strong>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div>
+              <span>E-mail</span>
+              <strong><a href="mailto:matiasjaibson@gmail.com">matiasjaibson@gmail.com</a></strong>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div>
+              <span>Website</span>
+              <strong><a href="https://jaibsonmat.netlify.app/" target="_blank" rel="noopener noreferrer">jaibsonmat.netlify.app</a></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-wrap">
+        <div class="qr-box">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://jaibsonmat.netlify.app/"
+            alt="QR Code para acessar o site de Jaibson Matias"
+            width="220"
+            height="220"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <p>Aponte a câmera do celular para abrir o site instantaneamente.</p>
+      </div>
+
+      <div class="footer-note">Cartão digital premium • Design responsivo • Experiência moderna</div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const card = document.getElementById('card');
+    const toast = document.getElementById('toast');
+    const copyBtn = document.getElementById('copyBtn');
+    const shareBtn = document.getElementById('shareBtn');
+
+    function showToast(message){
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      const texto = [
+        'Jaibson Matias',
+        'Telefone: +55 11 96803-6455',
+        'E-mail: matiasjaibson@gmail.com',
+        'Site: https://jaibsonmat.netlify.app/'
+      ].join('\\n');
+
+      try{
+        await navigator.clipboard.writeText(texto);
+        showToast('Contato copiado com sucesso.');
+      }catch(e){
+        showToast('Não foi possível copiar automaticamente.');
+      }
+    });
+
+    shareBtn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'Jaibson Matias | Cartão Digital',
+        text: 'Conheça o cartão digital de Jaibson Matias.',
+        url: 'https://jaibsonmat.netlify.app/'
+      };
+
+      if (navigator.share){
+        try{
+          await navigator.share(shareData);
+        }catch(e){}
+      } else {
+        try{
+          await navigator.clipboard.writeText(shareData.url);
+          showToast('Link copiado para compartilhar.');
+        }catch(e){
+          showToast('Compartilhamento não disponível neste navegador.');
+        }
+      }
+    });
+
+    const supportsPointerTilt = window.matchMedia('(pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (supportsPointerTilt) {
+      document.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if(x >= 0 && x <= rect.width && y >= 0 && y <= rect.height){
+          const rotateY = ((x / rect.width) - 0.5) * 8;
+          const rotateX = -((y / rect.height) - 0.5) * 8;
+          card.style.transform = `translateY(-4px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        }
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    }
+  </script>
+</body>
+</html>
