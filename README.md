@@ -1,5 +1,9 @@
 # Cardigital — Cartão Digital Profissional
 
+[![Demo online](https://img.shields.io/badge/demo-online-00C7B7?style=flat-square&logo=netlify&logoColor=white)](https://cardigitaljaibson.netlify.app/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
+
 Cartão digital profissional responsivo de Jaibson Matias, com acesso rápido a WhatsApp, telefone, e-mail, LinkedIn, GitHub, site profissional, compartilhamento e download de contato em formato vCard.
 
 ## Acesse online
