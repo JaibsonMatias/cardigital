@@ -1,4 +1,4 @@
-# Cardigital — Jaibson Matias
+# Cardigital — Cartão Digital Profissional
 
 Cartão digital profissional responsivo de Jaibson Matias, com acesso rápido a WhatsApp, telefone, e-mail, LinkedIn, GitHub, site profissional, compartilhamento e download de contato em formato vCard.
 
