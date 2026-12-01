@@ -35,3 +35,7 @@ O arquivo espera uma imagem local chamada `perfil.jpg`. Caso ela não esteja dis
 ## Autor
 
 [Jaibson Bezerra Matias](https://github.com/JaibsonMatias)
+
+## Contribuição
+
+Consulte [`CONTRIBUTING.md`](CONTRIBUTING.md) para o padrão de commits e orientações de contribuição.
